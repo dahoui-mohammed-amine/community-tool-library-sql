@@ -1,0 +1,5 @@
+-- Community tool library: fictional data only.
+CREATE TABLE members (member_id NUMBER(4) PRIMARY KEY, display_name VARCHAR2(40) NOT NULL UNIQUE, neighbourhood VARCHAR2(20) NOT NULL, joined_on DATE NOT NULL);
+CREATE TABLE tools (tool_id NUMBER(4) PRIMARY KEY, tool_name VARCHAR2(40) NOT NULL UNIQUE, category VARCHAR2(20) NOT NULL, replacement_cost NUMBER(7,2) NOT NULL CHECK (replacement_cost > 0), status VARCHAR2(12) DEFAULT 'AVAILABLE' NOT NULL CHECK (status IN ('AVAILABLE', 'RETIRED')), notes VARCHAR2(100));
+CREATE TABLE loans (loan_id NUMBER(4) PRIMARY KEY, member_id NUMBER(4) NOT NULL REFERENCES members(member_id), tool_id NUMBER(4) NOT NULL REFERENCES tools(tool_id), borrowed_on DATE NOT NULL, due_on DATE NOT NULL, returned_on DATE, CHECK (due_on >= borrowed_on), CHECK (returned_on IS NULL OR returned_on >= borrowed_on));
+CREATE TABLE repairs (repair_id NUMBER(4) PRIMARY KEY, tool_id NUMBER(4) NOT NULL REFERENCES tools(tool_id), opened_on DATE NOT NULL, closed_on DATE, cost NUMBER(7,2), CHECK (cost IS NULL OR cost >= 0), CHECK (closed_on IS NULL OR closed_on >= opened_on));
