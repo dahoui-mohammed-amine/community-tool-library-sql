@@ -12,3 +12,6 @@ The angle is to compare use, replacement value and repair workload rather than m
 ## Run
 Use an empty Oracle schema and run 01_schema.sql, 02_data.sql, 03_queries.sql, then 04_transaction.sql in order. Run the transaction in one session with autocommit off; otherwise the savepoint cannot undo the update. The schema and seed are not idempotent; use a fresh schema for a repeat run. The seed creates 127 fictional rows and contains no personal data.
 Query comments give calculated expected results, not captured execution output. Run on Oracle and compare before submission. The transaction should show loan 5 due on 2026-01-13 both before and after rollback.
+
+
+Observed Oracle FreeSQL results are summarized in [RESULTS.md](RESULTS.md).
